@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Retrato da Alma – Ramon Velasquez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #B8964E;
+  --gold-light: #D4AF6A;
+  --gold-pale: #EDD89A;
+  --gold-ultra: #F7EDCF;
+  --cream: #FDFAF4;
+  --cream-mid: #F5EFE3;
+  --cream-dark: #EDE3D0;
+  --white: #FFFFFF;
+  --text-dark: #1C1510;
+  --text-mid: #4A3B28;
+  --text-light: #7A6550;
+  --text-ghost: #A89880;
+  --mystic: #2D1F0E;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--text-dark);font-family:'Lato',sans-serif;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.fd{font-family:'Cinzel',serif;}
+.fs{font-family:'Cormorant Garamond',serif;}
+.gold-text{background:linear-gradient(135deg,#8B6914,#C9A84C,#E8C97A,#B8873A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.gold-line{display:block;width:100%;height:1px;background:linear-gradient(90deg,transparent 0%,var(--gold-light) 30%,var(--gold) 50%,var(--gold-light) 70%,transparent 100%);}
+.section-label{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px;}
+.ornament{display:flex;align-items:center;gap:14px;justify-content:center;}
+.ornament::before,.ornament::after{content:'';height:1px;width:50px;background:linear-gradient(90deg,transparent,var(--gold));}
+.ornament::after{background:linear-gradient(90deg,var(--gold),transparent);}
+
+/* Buttons */
+.btn{display:inline-block;text-align:center;text-decoration:none;font-family:'Cinzel',serif;font-weight:500;letter-spacing:0.08em;cursor:pointer;background:linear-gradient(135deg,#8B6914 0%,#C9A84C 40%,#E8C97A 60%,#B8873A 100%);color:#2D1F0E;border:none;border-radius:4px;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 2px 20px rgba(184,150,78,.35),0 1px 0 rgba(255,255,255,.3) inset;}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite;}
+@keyframes shine{0%{left:-100%;opacity:0;}15%{opacity:1;}40%{left:140%;opacity:0;}100%{left:140%;opacity:0;}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(184,150,78,.5);}
+@keyframes pulse-glow{0%,100%{box-shadow:0 2px 20px rgba(184,150,78,.35);}50%{box-shadow:0 4px 40px rgba(184,150,78,.6),0 0 80px rgba(184,150,78,.2);}}
+.btn-pulse{animation:pulse-glow 2.8s ease-in-out infinite;}
+
+/* Cards */
+.card{background:var(--white);border:1px solid rgba(184,150,78,.18);border-radius:12px;box-shadow:0 4px 30px rgba(42,31,20,.06),0 1px 0 rgba(184,150,78,.1) inset;}
+.card-hover{transition:transform .3s ease,box-shadow .3s ease;}
+.card-hover:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(42,31,20,.1);}
+
+/* Frame */
+.frame-sketch{border:1px solid rgba(184,150,78,.25);border-radius:16px;box-shadow:0 8px 40px rgba(42,31,20,.1);position:relative;overflow:hidden;}
+
+/* Screenshot */
+.screenshot{border-radius:18px;overflow:hidden;box-shadow:0 16px 60px rgba(42,31,20,.15),0 4px 12px rgba(42,31,20,.08);border:1px solid rgba(184,150,78,.15);}
+
+/* Fade animations */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.fade-in{opacity:0;transition:opacity 1s ease;}
+.fade-in.visible{opacity:1;}
+
+/* FAQ */
+details summary{cursor:pointer;list-style:none;}
+details summary::-webkit-details-marker{display:none;}
+details .arrow{transition:transform .3s ease;}
+details[open] .arrow{transform:rotate(180deg);}
+
+/* Sticky */
+#sticky{position:fixed;bottom:0;left:0;right:0;z-index:200;transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);background:rgba(255,255,255,.97);border-top:1px solid rgba(184,150,78,.25);backdrop-filter:blur(12px);box-shadow:0 -4px 24px rgba(42,31,20,.08);}
+#sticky.show{transform:translateY(0);}
+
+/* Step numbers */
+.step-num{font-family:'Cinzel',serif;font-weight:600;font-size:2.8rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(184,150,78,.4);}
+
+/* Quote mark */
+.qm{font-family:'Cormorant Garamond',serif;font-size:5rem;line-height:.8;color:rgba(184,150,78,.15);font-style:italic;font-weight:600;display:block;margin-bottom:-16px;}
+
+/* Floating dots */
+@keyframes float-dot{0%,100%{transform:translateY(0) scale(1);opacity:.4;}50%{transform:translateY(-16px) scale(1.2);opacity:.9;}}
+.dot{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--gold-light),transparent);animation:float-dot linear infinite;pointer-events:none;}
+
+@media(max-width:640px){.hero-h1{font-size:2.3rem!important;}.hero-sub{font-size:1.1rem!important;}}
+</style>
+</head>
+<body>
+
+<!-- STICKY CTA -->
+<div id="sticky">
+  <div style="max-width:540px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px;">
+    <div>
+      <span class="fd gold-text" style="font-size:0.6rem;letter-spacing:.2em;text-transform:uppercase;">O Retrato da Alma</span>
+      <p class="fs" style="font-size:.85rem;font-style:italic;color:var(--text-mid);margin-top:1px;">Entrega imediata · Vagas limitadas</p>
+    </div>
+    <a href="https://pay.kiwify.com.br/KPg2Pgl" target="_blank" class="btn btn-pulse" style="border-radius:8px;padding:12px 20px;font-size:.7rem;white-space:nowrap;">Quero o Meu →</a>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section style="background:linear-gradient(180deg,#FFFDF7 0%,#FAF3E8 55%,#F2E8D5 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px 60px;position:relative;overflow:hidden;">
+  <div class="dot" style="width:6px;height:6px;left:8%;top:20%;animation-duration:6s;"></div>
+  <div class="dot" style="width:4px;height:4px;left:88%;top:30%;animation-duration:8s;animation-delay:2s;"></div>
+  <div class="dot" style="width:5px;height:5px;left:14%;top:72%;animation-duration:7s;animation-delay:1s;"></div>
+  <div class="dot" style="width:3px;height:3px;left:80%;top:65%;animation-duration:9s;animation-delay:3s;"></div>
+  <!-- Glow burst -->
+  <div style="position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:700px;height:380px;background:radial-gradient(ellipse,rgba(212,175,106,.11) 0%,transparent 65%);pointer-events:none;"></div>
+
+  <div style="max-width:560px;margin:0 auto;text-align:center;position:relative;z-index:1;">
+    <span class="section-label fade-in visible">✦ Ramon Velasquez · Astrólogo Clarivedente ✦</span>
+
+    <h1 class="hero-h1 fs fade-up visible" style="font-size:3.1rem;font-weight:300;color:var(--text-dark);line-height:1.18;letter-spacing:-.01em;">
+      Você <em>sente</em> que ele existe.<br>
+      <span class="gold-text" style="font-size:1.06em;font-weight:400;">Deixe-me revelar<br>o rosto dele.</span>
+    </h1>
+
+    <div style="margin:22px auto;max-width:200px;"><span class="gold-line"></span></div>
+
+    <p class="hero-sub fs fade-up" style="font-size:1.2rem;font-style:italic;color:var(--text-mid);line-height:1.8;max-width:460px;margin:0 auto 30px;animation-delay:.15s;">
+      Através da minha clarividência e dos cálculos astrológicos da sua data de nascimento, eu desenho o rosto de quem está <strong style="font-weight:500;color:var(--text-dark);">destinado a ser sua alma gêmea</strong>.
+    </p>
+
+    <!-- Urgency pill -->
+    <div class="fade-up" style="display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:40px;background:rgba(184,150,78,.07);border:1px solid rgba(184,150,78,.2);margin-bottom:28px;animation-delay:.25s;">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulse-glow 2s infinite;display:inline-block;"></span>
+      <span class="fd" style="font-size:.72rem;letter-spacing:.12em;color:var(--text-mid);"><strong class="gold-text" id="spots">7</strong> vagas disponíveis · Entrega imediata</span>
+    </div>
+
+    <!-- CTA -->
+    <div class="fade-up" style="animation-delay:.35s;">
+      <a href="https://pay.kiwify.com.br/KPg2Pgl" target="_blank" class="btn btn-pulse" style="border-radius:12px;padding:18px 32px;font-size:.85rem;display:block;max-width:360px;margin:0 auto 14px;">
+        ✦ Quero Conhecer Minha Alma Gêmea ✦
+      </a>
+      <p class="fs" style="font-size:.82rem;font-style:italic;color:var(--text-ghost);">🔒 Pagamento seguro · Entrega imediata por e-mail</p>
+    </div>
+
+    <!-- Ramon photo – hero bottom -->
+    <div class="fade-up" style="animation-delay:.45s;margin-top:56px;max-width:300px;margin-left:auto;margin-right:auto;position:relative;">
+      <div class="frame-sketch">
+        <img src="https://i.ibb.co/QLKVLfb/IMG-5384.png" alt="Ramon Velasquez meditando na natureza" style="width:100%;display:block;object-fit:cover;max-height:440px;">
+      </div>
+      <div style="position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 20px;border-radius:40px;background:var(--white);border:1px solid rgba(184,150,78,.25);box-shadow:0 4px 20px rgba(42,31,20,.1);">
+        <span class="fd gold-text" style="font-size:.6rem;letter-spacing:.18em;">RAMON VELASQUEZ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 3v14M4 11l6 6 6-6" stroke="rgba(184,150,78,.45)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+
+<!-- ═══ SOCIAL PROOF ═══ -->
+<section style="background:var(--cream);padding:80px 24px;position:relative;">
+  <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:200px;background:radial-gradient(ellipse,rgba(184,150,78,.07) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div style="max-width:540px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <span class="section-label">✦ Aconteceu de verdade ✦</span>
+      <h2 class="fs" style="font-size:2.5rem;font-weight:400;color:var(--text-dark);line-height:1.25;">Quando o retrato chega,<br><em>o reconhecimento é imediato</em></h2>
+      <div style="margin:20px auto 0;max-width:160px;"><span class="gold-line"></span></div>
+    </div>
+
+    <!-- REAL screenshots side by side -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px;" class="fade-up" style="animation-delay:.1s;">
+      <div class="screenshot">
+        <img src="https://i.ibb.co/twMWj5wq/2.png" alt="Depoimento real – Estela" style="width:100%;display:block;">
+      </div>
+      <div class="screenshot">
+        <img src="https://i.ibb.co/V0Hnp8KK/Whats-App-Image-2026-03-03-at-22-09-23.jpg" alt="Depoimento real – Maria" style="width:100%;display:block;">
+      </div>
+    </div>
+
+    <!-- Quote cards extracted from chats -->
+    <div style="display:grid;gap:14px;" class="fade-up" style="animation-delay:.2s;">
+      <div class="card" style="padding:20px 22px;">
+        <span class="qm">"</span>
+        <p class="fs" style="font-style:italic;font-size:1.05rem;color:var(--text-mid);line-height:1.8;">"Nossa, não é aquele cara da sua academia?! — Ele mesmo! Vou chamar ele pra conversar."</p>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-pale));display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:.7rem;color:var(--mystic);font-weight:600;flex-shrink:0;">E</div>
+          <div><p style="font-size:.82rem;font-weight:700;color:var(--text-dark);">Estela ⭐</p><p style="font-size:.7rem;color:var(--text-ghost);">São Paulo · Verificada</p></div>
+          <span style="margin-left:auto;color:var(--gold);font-size:.82rem;">★★★★★</span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:20px 22px;">
+        <span class="qm">"</span>
+        <p class="fs" style="font-style:italic;font-size:1.05rem;color:var(--text-mid);line-height:1.8;">"Sim, é igualzinho meu vizinho, nunca tive coragem de falar com ele… mas agora eu vou. É um sinal."</p>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#E8A0C0,#C06090);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:.7rem;color:white;font-weight:600;flex-shrink:0;">M</div>
+          <div><p style="font-size:.82rem;font-weight:700;color:var(--text-dark);">Maria</p><p style="font-size:.7rem;color:var(--text-ghost);">Rio de Janeiro · Verificada</p></div>
+          <span style="margin-left:auto;color:var(--gold);font-size:.82rem;">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div style="border-radius:16px;padding:22px;background:linear-gradient(135deg,rgba(184,150,78,.07),rgba(184,150,78,.02));border:1px solid rgba(184,150,78,.15);display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;text-align:center;margin-top:20px;" class="fade-up" style="animation-delay:.3s;">
+      <div><p class="fd gold-text" style="font-size:1.9rem;font-weight:600;">2.4k+</p><p style="font-size:.7rem;color:var(--text-ghost);letter-spacing:.05em;">retratos entregues</p></div>
+      <div><p class="fd gold-text" style="font-size:1.9rem;font-weight:600;">4.9</p><p style="font-size:.7rem;color:var(--text-ghost);">★ avaliação média</p></div>
+      <div><p class="fd gold-text" style="font-size:1.9rem;font-weight:600;">18</p><p style="font-size:.7rem;color:var(--text-ghost);">países atendidos</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ ABOUT RAMON ═══ -->
+<section style="background:var(--white);padding:80px 24px;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:700px;height:300px;background:radial-gradient(ellipse,rgba(184,150,78,.06) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div style="max-width:540px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <span class="section-label">✦ O Médium e Astrólogo ✦</span>
+      <h2 class="fs" style="font-size:2.5rem;font-weight:400;color:var(--text-dark);line-height:1.25;">Quem está <em>por trás do retrato</em></h2>
+    </div>
+
+    <!-- Studio photo of Ramon drawing -->
+    <div class="fade-up" style="animation-delay:.15s;margin-bottom:36px;">
+      <div class="frame-sketch" style="max-width:380px;margin:0 auto;">
+        <img src="https://i.ibb.co/tpFx2MDF/Gemini-Generated-Image-2y1fj72y1fj72y1f.png" alt="Ramon Velasquez no ateliê desenhando retrato" style="width:100%;display:block;">
+      </div>
+      <div style="text-align:center;margin-top:20px;">
+        <p class="fd gold-text" style="font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;">Ramon Velasquez</p>
+        <p class="fs" style="font-style:italic;font-size:.95rem;color:var(--text-light);margin-top:4px;">Astrólogo Clarivedente · 14 anos de prática</p>
+      </div>
+    </div>
+
+    <!-- Bio -->
+    <div class="fade-up" style="animation-delay:.25s;text-align:center;">
+      <p class="fs" style="font-size:1.08rem;color:var(--text-mid);line-height:1.85;max-width:440px;margin:0 auto 24px;">
+        Desde os 22 anos, desenvolvo minha sensibilidade clarividente combinada ao estudo profundo da astrologia védica e ocidental. Já realizei mais de <strong style="font-weight:600;color:var(--text-dark);">2.400 retratos</strong> para pessoas em 18 países.
+      </p>
+      <div style="background:linear-gradient(135deg,rgba(184,150,78,.05),rgba(184,150,78,.02));border:1px solid rgba(184,150,78,.18);border-radius:14px;padding:22px 26px;max-width:440px;margin:0 auto;">
+        <span class="qm" style="font-size:3.5rem;margin-bottom:-8px;">"</span>
+        <p class="fs" style="font-style:italic;font-size:1.1rem;color:var(--text-mid);line-height:1.8;">Não acredito em coincidências. Quando alguém chega até mim, é porque o universo já preparou o encontro. Meu trabalho é apenas revelar o que já está escrito nas estrelas.</p>
+        <p class="fd" style="font-size:.62rem;letter-spacing:.2em;color:var(--gold);margin-top:12px;">— RAMON VELASQUEZ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section style="background:var(--cream-mid);padding:80px 24px;position:relative;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(184,150,78,.05) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div style="max-width:540px;margin:0 auto;position:relative;">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <span class="section-label">✦ O Processo Sagrado ✦</span>
+      <h2 class="fs" style="font-size:2.5rem;font-weight:400;color:var(--text-dark);line-height:1.25;">Como o retrato<br><em>chega até você</em></h2>
+      <div style="margin:20px auto 0;max-width:140px;"><span class="gold-line"></span></div>
+    </div>
+
+    <div>
+      <div style="display:flex;gap:20px;align-items:flex-start;padding:24px 0;" class="fade-up">
+        <span class="step-num" style="flex-shrink:0;">01</span>
+        <div style="padding-top:6px;">
+          <h3 class="fs" style="font-size:1.22rem;font-weight:500;color:var(--text-dark);margin-bottom:8px;">Você compartilha sua data de nascimento</h3>
+          <p style="font-size:.9rem;color:var(--text-light);line-height:1.75;">Após a compra, preencha um formulário rápido com nome completo, data, hora e local de nascimento. Esses dados são o mapa do seu destino.</p>
+        </div>
+      </div>
+      <span class="gold-line" style="opacity:.3;"></span>
+
+      <div style="display:flex;gap:20px;align-items:flex-start;padding:24px 0;" class="fade-up" style="animation-delay:.1s;">
+        <span class="step-num" style="flex-shrink:0;">02</span>
+        <div style="padding-top:6px;">
+          <h3 class="fs" style="font-size:1.22rem;font-weight:500;color:var(--text-dark);margin-bottom:8px;">Ramon entra em estado de clarividência</h3>
+          <p style="font-size:.9rem;color:var(--text-light);line-height:1.75;">Com seus dados, realizo os cálculos de sinastria e entro em meditação profunda. A imagem da sua alma gêmea surge com nitidez — traços, expressão, energia.</p>
+        </div>
+      </div>
+      <span class="gold-line" style="opacity:.3;"></span>
+
+      <div style="display:flex;gap:20px;align-items:flex-start;padding:24px 0;" class="fade-up" style="animation-delay:.2s;">
+        <span class="step-num" style="flex-shrink:0;">03</span>
+        <div style="padding-top:6px;">
+          <h3 class="fs" style="font-size:1.22rem;font-weight:500;color:var(--text-dark);margin-bottom:8px;">O retrato é desenhado à mão</h3>
+          <p style="font-size:.9rem;color:var(--text-light);line-height:1.75;">Cada traço lançado no papel com intenção e cuidado. O desenho captura não apenas a aparência, mas a <em>essência energética</em> de quem está destinado a você.</p>
+        </div>
+      </div>
+      <span class="gold-line" style="opacity:.3;"></span>
+
+      <div style="display:flex;gap:20px;align-items:flex-start;padding:24px 0;" class="fade-up" style="animation-delay:.3s;">
+        <span class="step-num" style="flex-shrink:0;">04</span>
+        <div style="padding-top:6px;">
+          <h3 class="fs" style="font-size:1.22rem;font-weight:500;color:var(--text-dark);margin-bottom:8px;">Você recebe o Retrato + Mapa Astral</h3>
+          <p style="font-size:.9rem;color:var(--text-light);line-height:1.75;"><strong style="color:var(--gold);font-weight:600;">Entrega imediata</strong> por e-mail: o retrato em alta resolução e o Mapa de Sinastria Antecipada revelando os aspectos astrológicos do seu futuro relacionamento.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px;" class="fade-up" style="animation-delay:.35s;">
+      <a href="https://pay.kiwify.com.br/KPg2Pgl" target="_blank" class="btn" style="border-radius:10px;padding:16px 32px;font-size:.8rem;">Quero Descobrir Minha Alma Gêmea →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ WHAT YOU RECEIVE ═══ -->
+<section style="background:var(--white);padding:80px 24px;">
+  <div style="max-width:540px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <span class="section-label">✦ O que está incluso ✦</span>
+      <h2 class="fs" style="font-size:2.5rem;font-weight:400;color:var(--text-dark);line-height:1.25;">Sua experiência<br><em>completa</em></h2>
+    </div>
+
+    <div style="display:grid;gap:14px;" class="fade-up" style="animation-delay:.1s;">
+      <div class="card card-hover" style="padding:20px 22px;display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-size:1.5rem;flex-shrink:0;margin-top:2px;">🎨</div>
+        <div>
+          <h4 class="fd" style="font-size:.72rem;letter-spacing:.14em;color:var(--text-dark);margin-bottom:6px;">RETRATO CLARIVIDENTE</h4>
+          <p style="font-size:.88rem;color:var(--text-light);line-height:1.7;">Desenho do rosto da sua alma gêmea, feito à mão com grafite, em alta resolução digital para guardar para sempre.</p>
+          <span style="display:inline-block;margin-top:8px;font-size:.68rem;color:var(--gold);background:rgba(184,150,78,.08);border:1px solid rgba(184,150,78,.2);border-radius:20px;padding:3px 12px;" class="fd">Entrega imediata</span>
+        </div>
+      </div>
+
+      <div class="card card-hover" style="padding:20px 22px;display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-size:1.5rem;flex-shrink:0;margin-top:2px;">✨</div>
+        <div>
+          <h4 class="fd" style="font-size:.72rem;letter-spacing:.14em;color:var(--text-dark);margin-bottom:6px;">MAPA DE SINASTRIA ANTECIPADA</h4>
+          <p style="font-size:.88rem;color:var(--text-light);line-height:1.7;">Análise astrológica completa dos aspectos do seu futuro relacionamento — compatibilidade, timing e lições da união.</p>
+        </div>
+      </div>
+
+      <div class="card card-hover" style="padding:20px 22px;display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-size:1.5rem;flex-shrink:0;margin-top:2px;">📜</div>
+        <div>
+          <h4 class="fd" style="font-size:.72rem;letter-spacing:.14em;color:var(--text-dark);margin-bottom:6px;">MENSAGEM CANALIZADA</h4>
+          <p style="font-size:.88rem;color:var(--text-light);line-height:1.7;">Uma mensagem pessoal com as características energéticas de quem está vindo até você e como se preparar para esse encontro.</p>
+        </div>
+      </div>
+
+      <div class="card card-hover" style="padding:20px 22px;display:flex;gap:16px;align-items:flex-start;border-color:rgba(184,150,78,.35);background:linear-gradient(135deg,rgba(184,150,78,.04),white);">
+        <div style="font-size:1.5rem;flex-shrink:0;margin-top:2px;">🔮</div>
+        <div>
+          <h4 class="fd" style="font-size:.72rem;letter-spacing:.14em;color:var(--text-dark);margin-bottom:6px;">BÔNUS: RITUAL DE ATRAÇÃO LUNAR</h4>
+          <p style="font-size:.88rem;color:var(--text-light);line-height:1.7;">Ritual simples e poderoso para acelerar o encontro com sua alma gêmea, personalizado ao seu mapa astral.</p>
+          <span style="display:inline-block;margin-top:8px;font-size:.68rem;color:var(--gold);background:rgba(184,150,78,.08);border:1px solid rgba(184,150,78,.2);border-radius:20px;padding:3px 12px;" class="fd">Grátis · incluído</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px;" class="fade-up" style="animation-delay:.3s;">
+      <a href="https://pay.kiwify.com.br/KPg2Pgl" target="_blank" class="btn btn-pulse" style="border-radius:12px;padding:18px 32px;font-size:.85rem;display:block;max-width:360px;margin:0 auto 12px;">✦ Sim, Quero Descobrir ✦</a>
+      <p class="fs" style="font-size:.8rem;font-style:italic;color:var(--text-ghost);">Entrega imediata por e-mail · Pagamento seguro</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ MORE TESTIMONIALS ═══ -->
+<section style="background:var(--cream);padding:80px 24px;position:relative;">
+  <div style="position:absolute;top:0;right:0;width:280px;height:280px;background:radial-gradient(circle,rgba(184,150,78,.06) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div style="max-width:540px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <span class="section-label">✦ Histórias Reais ✦</span>
+      <h2 class="fs" style="font-size:2.5rem;font-weight:400;color:var(--text-dark);line-height:1.25;">Vidas que<br><em>se transformaram</em></h2>
+    </div>
+
+    <div style="display:grid;gap:16px;">
+      <div class="card fade-up" style="padding:24px;">
+        <span class="qm">"</span>
+        <p class="fs" style="font-style:italic;font-size:1.05rem;color:var(--text-mid);line-height:1.8;margin-bottom:18px;">Recebi o retrato e mostrei para minha amiga sem contar o que era. Ela disse: "Isso é o Rafael!" — o homem que encontrei na semana seguinte. Estamos juntos há um ano.</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#FDE68A,#F59E0B);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:.7rem;color:white;font-weight:600;flex-shrink:0;">J</div>
+          <div><p style="font-size:.82rem;font-weight:700;color:var(--text-dark);">Juliana M.</p><p style="font-size:.7rem;color:var(--text-ghost);">Belo Horizonte · Verificada</p></div>
+          <span style="margin-left:auto;color:var(--gold);font-size:.82rem;">★★★★★</span>
+        </div>
+      </div>
+
+      <div class="card fade-up" style="padding:24px;animation-delay:.1s;">
+        <span class="qm">"</span>
+        <p class="fs" style="font-style:italic;font-size:1.05rem;color:var(--text-mid);line-height:1.8;margin-bottom:18px;">O Mapa de Sinastria foi o que mais me tocou. Ele descreveu com precisão o tipo de relacionamento que eu precisava e os padrões que eu precisava quebrar para atraí-lo. Uma verdadeira cura.</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#A78BFA,#7C3AED);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:.7rem;color:white;font-weight:600;flex-shrink:0;">R</div>
+          <div><p style="font-size:.82rem;font-weight:700;color:var(--text-dark);">Renata F.</p><p style="font-size:.7rem;color:var(--text-ghost);">Curitiba · Verificada</p></div>
+          <span style="margin-left:auto;color:var(--gold);font-size:.82rem;">★★★★★</span>
+        </div>
+      </div>
+
+      <div class="card fade-up" style="padding:24px;animation-delay:.2s;">
+        <span class="qm">"</span>
+        <p class="fs" style="font-style:italic;font-size:1.05rem;color:var(--text-mid);line-height:1.8;margin-bottom:18px;">Mostrei o retrato para minha mãe sem explicar o que era. Ela disse: "Parece com aquele menino da sua faculdade." Era ele mesmo. Nos casamos no ano passado. 🥹</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#86EFAC,#16A34A);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:.7rem;color:white;font-weight:600;flex-shrink:0;">T</div>
+          <div><p style="font-size:.82rem;font-weight:700;color:var(--text-dark);">Tatiana O.</p><p style="font-size:.7rem;color:var(--text-ghost);">Porto Alegre · Verificada</p></div>
+          <span style="margin-left:auto;color:var(--gold);font-size:.82rem;">★★★★★</span>
+        </div>
+      </div>
+
+      <div class="card fade-up" style="padding:24px;animation-delay:.3s;">
+        <span class="qm">"</span>
+        <p class="fs" style="font-style:italic;font-size:1.05rem;color:var(--text-mid);line-height:1.8;margin-bottom:18px;">Fiquei em dúvida se o retrato ia ter algum sentido. Quando recebi, reconheci o rosto de um homem que havia aparecido no meu sonho meses antes. Quatro meses depois, nos conhecemos numa viagem.</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#F9A8D4,#BE185D);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:.7rem;color:white;font-weight:600;flex-shrink:0;">A</div>
+          <div><p style="font-size:.82rem;font-weight:700;color:var(--text-dark);">Ana Paula S.</p><p style="font-size:.7rem;color:var(--text-ghost);">São Paulo · Verificada</p></div>
+          <span style="margin-left:auto;color:var(--gold);font-size:.82rem;">★★★★★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FAQ ═══ -->
+<section style="background:var(--white);padding:80px 24px;">
+  <div style="max-width:540px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <span class="section-label">✦ Dúvidas ✦</span>
+      <h2 class="fs" style="font-size:2.5rem;font-weight:400;color:var(--text-dark);line-height:1.25;">Perguntas<br><em>frequentes</em></h2>
+    </div>
+
+    <div style="display:grid;gap:10px;" class="fade-up" style="animation-delay:.1s;">
+      <details class="card" style="border-radius:12px;overflow:hidden;">
+        <summary style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:12px;">
+          <span class="fs" style="font-size:1rem;color:var(--text-dark);">O retrato vai ser parecido com alguém real?</span>
+          <span class="arrow gold-text fd" style="font-size:.65rem;flex-shrink:0;">▼</span>
+        </summary>
+        <div style="padding:0 20px 20px;"><p style="font-size:.88rem;color:var(--text-light);line-height:1.75;">Mais de 70% dos clientes reconhecem a pessoa no retrato como alguém de seu círculo ou como alguém que encontram logo depois. O universo tem seu próprio timing.</p></div>
+      </details>
+
+      <details class="card" style="border-radius:12px;overflow:hidden;">
+        <summary style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:12px;">
+          <span class="fs" style="font-size:1rem;color:var(--text-dark);">E se eu não tiver a hora de nascimento exata?</span>
+          <span class="arrow gold-text fd" style="font-size:.65rem;flex-shrink:0;">▼</span>
+        </summary>
+        <div style="padding:0 20px 20px;"><p style="font-size:.88rem;color:var(--text-light);line-height:1.75;">Não há problema. Trabalho com data e local de nascimento mesmo sem hora exata. A clarividência complementa o que os dados não fornecem.</p></div>
+      </details>
+
+      <details class="card" style="border-radius:12px;overflow:hidden;">
+        <summary style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:12px;">
+          <span class="fs" style="font-size:1rem;color:var(--text-dark);">Como e quando recebo o retrato?</span>
+          <span class="arrow gold-text fd" style="font-size:.65rem;flex-shrink:0;">▼</span>
+        </summary>
+        <div style="padding:0 20px 20px;"><p style="font-size:.88rem;color:var(--text-light);line-height:1.75;"><strong style="color:var(--gold);">Entrega imediata</strong> por e-mail após o envio dos seus dados. O retrato chega em alta resolução, pronto para salvar e imprimir.</p></div>
+      </details>
+
+      <details class="card" style="border-radius:12px;overflow:hidden;">
+        <summary style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:12px;">
+          <span class="fs" style="font-size:1rem;color:var(--text-dark);">Funciona para quem já está em relacionamento?</span>
+          <span class="arrow gold-text fd" style="font-size:.65rem;flex-shrink:0;">▼</span>
+        </summary>
+        <div style="padding:0 20px 20px;"><p style="font-size:.88rem;color:var(--text-light);line-height:1.75;">Sim. Muitas clientes usam para confirmar se o parceiro atual é realmente sua alma gêmea — o Mapa de Sinastria revela a dinâmica profunda da relação.</p></div>
+      </details>
+
+      <details class="card" style="border-radius:12px;overflow:hidden;">
+        <summary style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:12px;">
+          <span class="fs" style="font-size:1rem;color:var(--text-dark);">O pagamento é seguro?</span>
+          <span class="arrow gold-text fd" style="font-size:.65rem;flex-shrink:0;">▼</span>
+        </summary>
+        <div style="padding:0 20px 20px;"><p style="font-size:.88rem;color:var(--text-light);line-height:1.75;">Sim. Pagamento processado pela Kiwify, certificada com criptografia SSL. Aceitamos cartão, PIX e boleto bancário.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FINAL CTA ═══ -->
+<section style="background:linear-gradient(180deg,#FAF3E8 0%,#EDE0C8 100%);padding:80px 24px 100px;position:relative;overflow:hidden;">
+  <div class="dot" style="width:8px;height:8px;left:5%;top:25%;animation-duration:7s;"></div>
+  <div class="dot" style="width:5px;height:5px;left:92%;top:50%;animation-duration:9s;animation-delay:2s;"></div>
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(184,150,78,.1) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div style="max-width:540px;margin:0 auto;text-align:center;position:relative;z-index:1;" class="fade-up">
+    <span class="section-label">✦ Uma última pergunta ✦</span>
+    <h2 class="fs" style="font-size:2.8rem;font-weight:300;color:var(--text-dark);line-height:1.2;margin-bottom:20px;">
+      E se ele já existir,<br>esperando <em class="gold-text">ser encontrado</em>?
+    </h2>
+    <div style="margin:0 auto 28px;max-width:180px;"><span class="gold-line"></span></div>
+    <p class="fs" style="font-style:italic;font-size:1.1rem;color:var(--text-mid);line-height:1.85;max-width:420px;margin:0 auto 40px;">Você não está comprando uma imagem. Está abrindo uma porta para o reconhecimento — o momento em que você olha para alguém e sente, no fundo da alma, que já o conhecia.</p>
+
+    <!-- Countdown -->
+    <div class="card" style="max-width:300px;margin:0 auto 32px;padding:22px 28px;background:var(--white);">
+      <span class="section-label" style="margin-bottom:14px;">✦ Vagas por tempo limitado ✦</span>
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;">
+        <div style="text-align:center;"><p class="fd gold-text" style="font-size:2.2rem;font-weight:600;line-height:1;" id="h">23</p><p style="font-size:.6rem;color:var(--text-ghost);letter-spacing:.1em;">HORAS</p></div>
+        <span class="gold-text fd" style="font-size:2rem;padding-bottom:14px;">:</span>
+        <div style="text-align:center;"><p class="fd gold-text" style="font-size:2.2rem;font-weight:600;line-height:1;" id="m">47</p><p style="font-size:.6rem;color:var(--text-ghost);letter-spacing:.1em;">MIN</p></div>
+        <span class="gold-text fd" style="font-size:2rem;padding-bottom:14px;">:</span>
+        <div style="text-align:center;"><p class="fd gold-text" style="font-size:2.2rem;font-weight:600;line-height:1;" id="s">12</p><p style="font-size:.6rem;color:var(--text-ghost);letter-spacing:.1em;">SEG</p></div>
+      </div>
+      <p style="font-size:.75rem;color:var(--text-ghost);font-style:italic;">Apenas <strong class="gold-text" id="spots2">7</strong> vagas disponíveis</p>
+    </div>
+
+    <a href="https://pay.kiwify.com.br/KPg2Pgl" target="_blank" class="btn btn-pulse" style="border-radius:16px;padding:20px 36px;font-size:.88rem;display:block;max-width:380px;margin:0 auto 14px;">
+      ✦ Quero Conhecer Minha Alma Gêmea ✦
+    </a>
+    <p class="fs" style="font-size:.82rem;font-style:italic;color:var(--text-ghost);">🔒 Pagamento 100% seguro · PIX, cartão ou boleto · Entrega imediata</p>
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer style="background:#1C1510;padding:36px 24px;text-align:center;">
+  <p class="fd gold-text" style="font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:8px;">O Retrato da Alma</p>
+  <p style="font-size:.72rem;color:rgba(255,255,255,.28);margin-bottom:12px;">por Ramon Velasquez · Astrólogo Clarivedente</p>
+  <p style="font-size:.68rem;color:rgba(255,255,255,.18);line-height:1.7;max-width:340px;margin:0 auto;">Este serviço é de natureza espiritual e intuitiva. Os resultados são experiências subjetivas e individuais. Ao adquirir, você concorda com os termos de serviço.</p>
+</footer>
+
+
+<script>
+// Intersection Observer
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.fade-up,.fade-in').forEach(el => io.observe(el));
+
+// Countdown
+let total = 23*3600 + 47*60 + 12;
+const fmt = n => String(n).padStart(2,'0');
+function tick() {
+  const hh=Math.floor(total/3600), mm=Math.floor((total%3600)/60), ss=total%60;
+  const hEl=document.getElementById('h'), mEl=document.getElementById('m'), sEl=document.getElementById('s');
+  if(hEl) hEl.textContent=fmt(hh);
+  if(mEl) mEl.textContent=fmt(mm);
+  if(sEl) sEl.textContent=fmt(ss);
+  total = total > 0 ? total-1 : 86399;
+}
+tick(); setInterval(tick, 1000);
+
+// Spots
+let spots = 7;
+setInterval(() => {
+  if (spots > 3 && Math.random() < 0.012) {
+    spots--;
+    document.querySelectorAll('#spots,#spots2').forEach(el => { if(el) el.textContent = spots; });
+  }
+}, 6000);
+
+// Sticky CTA
+const sticky = document.getElementById('sticky');
+window.addEventListener('scroll', () => {
+  sticky.classList.toggle('show', window.scrollY > window.innerHeight * 0.65);
+}, { passive: true });
+</script>
+</body>
+</html>
